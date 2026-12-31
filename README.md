@@ -66,3 +66,10 @@ npm run dev      # Servidor de desarrollo (puerto 3000)
 npm run lint     # Verificación de tipos TypeScript
 npm run build    # Compilación de producción
 ```
+
+---
+
+## Aviso y descargo de responsabilidad
+
+Este programa es una **demostración para fines educativos** cuyo índice (0–100) es heurístico y comparativo (no corresponde a una norma oficial). No constituye una herramienta para elaborar dictámenes ni sustituye de ningún modo las indicaciones de **Protección Civil**, **CONAGUA** u otras autoridades competentes en la materia. Su uso es responsabilidad exclusiva de quien lo aplique.
+

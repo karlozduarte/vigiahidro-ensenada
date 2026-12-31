@@ -125,7 +125,10 @@ export function downloadStandaloneRegionalReport(params: {
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
-    <footer>Fuentes: Open-Meteo Forecast (batch past_days=5, forecast_days=3, soil_moisture 0–27 cm), Open-Meteo Elevation (Horn 3×3) y OpenStreetMap / arroyosEnsenada.json (75 elementos reales).</footer>
+    <footer>
+      Fuentes: Open-Meteo Forecast (batch past_days=5, forecast_days=3, soil_moisture 0–27 cm), Open-Meteo Elevation (Horn 3×3) y OpenStreetMap / arroyosEnsenada.json (75 elementos reales).<br/>
+      <strong>Aviso:</strong> Este programa es una demostración para fines educativos con índice heurístico (no normativo). No constituye una herramienta para emitir dictámenes ni sustituye de ningún modo las indicaciones de Protección Civil, CONAGUA u otras autoridades competentes. Su uso es responsabilidad exclusiva de quien lo aplique.
+    </footer>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>

@@ -415,10 +415,19 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
                   </li>
                 </ol>
               </div>
-              <p className="text-[10.5px] text-slate-500 border-t border-slate-200 pt-2">
-                Nota: herramienta informativa de apoyo; no sustituye avisos ni protocolos oficiales
-                de Protección Civil o SMN/CONAGUA.
-              </p>
+              <div className="text-[10.5px] text-amber-950 bg-amber-50 border border-amber-200 rounded-md p-2.5 space-y-1 leading-snug">
+                <p className="font-bold uppercase tracking-wider text-[10px] text-amber-900">
+                  Aviso y descargo de responsabilidad
+                </p>
+                <p>
+                  Este programa es una <strong>demostración para fines educativos</strong> y su
+                  índice (0–100) es <strong>heurístico y comparativo</strong>. No constituye una
+                  herramienta para emitir dictámenes técnicos ni legales, ni sustituye de ningún
+                  modo las indicaciones de <strong>Protección Civil</strong>,{' '}
+                  <strong>CONAGUA</strong> u otras autoridades competentes en la materia.{' '}
+                  <strong>Su uso es responsabilidad exclusiva de quien lo aplique.</strong>
+                </p>
+              </div>
             </>
           ) : tab === 'modelo' ? (
             <>
@@ -512,6 +521,36 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
                   })}
                 </div>
               </div>
+
+              <div className="rounded-md border border-amber-200 bg-amber-50 p-3 space-y-1.5 text-[11px] text-amber-950">
+                <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[10.5px] text-amber-900">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>4. Naturaleza heurística y descargo de responsabilidad</span>
+                </div>
+                <p className="leading-relaxed">
+                  Este programa es una <strong>demostración para fines educativos</strong>. No
+                  constituye una herramienta para realizar dictámenes técnicos, peritajes ni
+                  evaluaciones oficiales, ni sustituye de ningún modo los avisos, recomendaciones o
+                  protocolos de <strong>Protección Civil</strong>, <strong>CONAGUA</strong> u otras
+                  autoridades competentes en la materia.{' '}
+                  <strong>Su uso es responsabilidad exclusiva de quien lo aplique.</strong>
+                </p>
+                <p className="leading-relaxed">
+                  El índice de 0 a 100 <strong>no corresponde a una norma oficial</strong> (no aplica
+                  la metodología certificada de <strong>CENAPRED</strong>, una{' '}
+                  <strong>NOM</strong>, curvas <strong>IDF</strong> ni modelación hidráulica{' '}
+                  <strong>HEC-RAS</strong> / <strong>SCS-CN</strong>). Aunque los insumos físicos
+                  sí emplean métodos estándar (gradiente <strong>Horn 3×3</strong>,{' '}
+                  <strong>TPI</strong> y relación <strong>Marshall–Palmer</strong> para el radar),
+                  los pesos (<span className="font-mono">35/25/20/20</span>), las escalas de lluvia
+                  (<span className="font-mono">38 / 58 / 82 / 105 mm</span>;{' '}
+                  <span className="font-mono">11 mm/h</span>) y los cortes de suelo (
+                  <span className="font-mono">0.40 m³/m³</span>, reducción del 35% si{' '}
+                  <span className="font-mono">&gt;30 mm/5d</span>) son{' '}
+                  <strong>criterios heurísticos iniciales</strong> para clima semiárido costero, no
+                  calibrados con inventarios históricos de daños en Ensenada.
+                </p>
+              </div>
             </>
           ) : (
             <>
@@ -575,7 +614,7 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
 
         <div className="px-4 py-2.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
           <span className="text-[10px] text-slate-500">
-            Fuentes gratuitas sin API key: Open-Meteo · OpenStreetMap · RainViewer
+            Demostración educativa · Open-Meteo · OpenStreetMap · RainViewer
           </span>
           <button
             type="button"
