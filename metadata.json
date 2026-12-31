@@ -1,0 +1,10 @@
+{
+  "name": "Remix Monitor de Riesgo Hidrometeorológico — Ensenada",
+  "description": "Sistema GIS de análisis hidrometeorológico en tiempo real para Ensenada, B.C., con capas de cauces y laderas, simulador de lluvia Open-Meteo, cálculo topográfico de 5 puntos y diagnóstico ejecutivo para Protección Civil.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
