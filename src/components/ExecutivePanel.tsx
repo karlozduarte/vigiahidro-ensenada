@@ -231,7 +231,7 @@ function ForecastTimelineChart({
 }
 
 function RegionalInfoModal({ onClose }: { onClose: () => void }) {
-  const [tab, setTab] = useState<'modelo' | 'uso'>('modelo');
+  const [tab, setTab] = useState<'guia' | 'modelo' | 'uso'>('guia');
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -257,7 +257,7 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
           <div className="flex items-center gap-2 min-w-0">
             <Info className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
             <h3 id="regional-info-title" className="text-sm font-bold text-slate-900 truncate">
-              Metodología del Mapa Regional de Riesgo — Ensenada
+              VigíaHidro Ensenada — Guía y metodología
             </h3>
           </div>
           <button
@@ -270,7 +270,18 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 border-b border-slate-200 bg-slate-50 shrink-0">
+        <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50 shrink-0">
+          <button
+            type="button"
+            onClick={() => setTab('guia')}
+            className={`py-2.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+              tab === 'guia'
+                ? 'border-sky-700 text-sky-800 bg-white'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Guía rápida
+          </button>
           <button
             type="button"
             onClick={() => setTab('modelo')}
@@ -280,7 +291,7 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            Metodología regional
+            Metodología
           </button>
           <button
             type="button"
@@ -291,12 +302,125 @@ function RegionalInfoModal({ onClose }: { onClose: () => void }) {
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            Caché y controles
+            Caché y escala
           </button>
         </div>
 
         <div className="p-4 overflow-y-auto space-y-4 text-xs text-slate-700 leading-relaxed">
-          {tab === 'modelo' ? (
+          {tab === 'guia' ? (
+            <>
+              <div className="rounded-md border border-sky-200 bg-sky-50/60 p-3 space-y-1">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-sky-900">
+                  Para qué sirve
+                </h4>
+                <p className="text-[11.5px] text-slate-700 leading-relaxed">
+                  <strong>VigíaHidro Ensenada</strong> muestra de un vistazo qué regiones y
+                  delegaciones del municipio tienen mayor riesgo de <strong>inundación</strong> y{' '}
+                  <strong>deslizamiento</strong> en las próximas <strong>12 a 72 horas</strong>, y
+                  permite inspeccionar cualquier punto específico usando su relieve y cauces reales.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                  Qué datos usa (y su resolución real)
+                </h4>
+                <div className="grid sm:grid-cols-2 gap-2 text-[11px]">
+                  <div className="rounded-md border border-slate-200 bg-slate-50 p-2.5 space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900">Open-Meteo Forecast</span>
+                      <span className="font-mono text-[10px] text-slate-500">~9–11 km</span>
+                    </div>
+                    <p className="text-slate-600 leading-snug">
+                      Lluvia pronosticada (12–72 h), lluvia previa (5 d) y humedad del suelo real
+                      (0–27 cm).
+                    </p>
+                  </div>
+                  <div className="rounded-md border border-slate-200 bg-slate-50 p-2.5 space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900">Open-Meteo Elevation</span>
+                      <span className="font-mono text-[10px] text-sky-800">30 m / 120 m</span>
+                    </div>
+                    <p className="text-slate-600 leading-snug">
+                      Matriz real 3×3 (Copernicus DEM) para altitud, pendiente, aspecto y
+                      depresiones cóncavas.
+                    </p>
+                  </div>
+                  <div className="rounded-md border border-slate-200 bg-slate-50 p-2.5 space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900">OSM / arroyosEnsenada</span>
+                      <span className="font-mono text-[10px] text-slate-500">metros</span>
+                    </div>
+                    <p className="text-slate-600 leading-snug">
+                      75 arroyos, presas, lagunas y acantilados reales (más descarga opcional de
+                      Overpass).
+                    </p>
+                  </div>
+                  <div className="rounded-md border border-slate-200 bg-slate-50 p-2.5 space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900">RainViewer (opcional)</span>
+                      <span className="font-mono text-[10px] text-slate-500">~1.2 km</span>
+                    </div>
+                    <p className="text-slate-600 leading-snug">
+                      Eco de radar observado/reciente. No sustituye ni modifica el pronóstico
+                      futuro.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                  Cómo se usa (micro-manual)
+                </h4>
+                <ol className="space-y-1.5 text-[11px] text-slate-700">
+                  <li className="flex gap-2">
+                    <span className="font-mono font-bold text-sky-700 shrink-0">01.</span>
+                    <span>
+                      Elige el horizonte (<strong>12 / 24 / 48 / 72 h</strong>) y el tipo de peligro
+                      (<strong>Compuesto</strong>, <strong>Inundación</strong> o{' '}
+                      <strong>Deslizamiento</strong>) en la barra superior del mapa o panel
+                      izquierdo.
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="font-mono font-bold text-sky-700 shrink-0">02.</span>
+                    <span>
+                      Haz clic en una <strong>región del mapa</strong> o en la lista derecha de{' '}
+                      <strong>Zonas Prioritarias</strong> para ver su lluvia horaria, ventana pico
+                      (3 h), humedad y desglose.
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="font-mono font-bold text-sky-700 shrink-0">03.</span>
+                    <span>
+                      Para evaluar un sitio exacto, acerca el mapa (<span className="font-mono">Z ≥ 11</span>)
+                      o pulsa <strong>Punto 30 m</strong>, haz clic y arrastra el marcador para
+                      compararlo contra su zona (la lluvia sigue siendo la de la celda regional).
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="font-mono font-bold text-sky-700 shrink-0">04.</span>
+                    <span>
+                      En el panel izquierdo puedes activar el radar <strong>RainViewer</strong> o
+                      pulsar <strong>Sumar Cauces OSM</strong> cuando explores zonas rurales.
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="font-mono font-bold text-sky-700 shrink-0">05.</span>
+                    <span>
+                      Usa <strong>Restablecer</strong> (panel derecho) para volver al inicio y{' '}
+                      <strong>Exportar HTML</strong> para descargar un reporte independiente.
+                    </span>
+                  </li>
+                </ol>
+              </div>
+              <p className="text-[10.5px] text-slate-500 border-t border-slate-200 pt-2">
+                Nota: herramienta informativa de apoyo; no sustituye avisos ni protocolos oficiales
+                de Protección Civil o SMN/CONAGUA.
+              </p>
+            </>
+          ) : tab === 'modelo' ? (
             <>
               <div className="space-y-1.5">
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
